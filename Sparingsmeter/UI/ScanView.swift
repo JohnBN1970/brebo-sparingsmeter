@@ -20,6 +20,11 @@ struct ScanView: View {
             .padding()
         }
         .background(.black)
+        .onDisappear {
+            if scanner.isRunning {
+                scanner.stop()
+            }
+        }
         .sheet(isPresented: $showCalibration) {
             CalibrationView(
                 store: calibration,
